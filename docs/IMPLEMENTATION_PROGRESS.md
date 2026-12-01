@@ -1,6 +1,6 @@
 # SkillConnect – Implementation Progress Tracker
 
-**Current Phase:** Phase 6 — Student Enrollment Microservice (`enrollment-service`) Completed  
+**Current Phase:** Phase 7B — React Course Catalog, Enrollment Flow & Admin Dashboard Completed  
 **Last Updated:** 2026-12-01
 
 ---
@@ -32,17 +32,30 @@
   - Added `spring-boot-starter-security`, `jjwt` `0.12.6`, and `spring-security-test` to `backend/enrollment-service/pom.xml`, plus `app.jwt.secret` and `app.cors.allowed-origins` in `application.properties`.
   - Implemented `AuthenticatedUser`, single-pass `JwtTokenValidator`, `JwtAuthenticationFilter`, and `SecurityConfig` (stateless JWT, CORS, JSON `401`/`403` handlers, `POST /api/enrollments` `STUDENT`-only, `GET /api/enrollments/**` `STUDENT`/`ADMIN`), plus student-ownership IDOR checks in `EnrollmentController`.
   - Added `EnrollmentServiceTest` (JUnit 5 + Mockito) and `EnrollmentControllerTest` (`@WebMvcTest` + signed HS256 JWT MockMvc security & error-contract tests).
+- **Phase 7A — React Frontend Foundation & Authentication UI (`frontend/`):**
+  - Created `frontend/.env` from `.env.example` defaults (`VITE_AUTH_API_URL`, `VITE_COURSE_API_URL`, `VITE_ENROLLMENT_API_URL`).
+  - Implemented `src/api/httpClients.js` (`createApiClient`, JWT `Authorization: Bearer` request interceptor reading `skillconnect_token`, `authClient`, `courseClient`, `enrollmentClient`, and `extractApiError`) and `src/api/authApi.js` (`/api/auth/register`, `/api/auth/login`, `/api/auth/me`).
+  - Implemented `src/context/AuthContext.jsx` (`AuthProvider` + `useAuth` hook) managing `user`, `token`, `initializing`, `isAuthenticated`, `isAdmin`, `isStudent`, `localStorage` persistence, and initial mount token validation via `getCurrentUser()`.
+  - Implemented reusable components (`Navbar.jsx`, `ProtectedRoute.jsx`, `AlertBanner.jsx`), shared email validation (`src/utils/validation.js`), complete `LoginPage.jsx` and `RegisterPage.jsx` with client & backend error handling, plus Phase 7B stub pages (`CoursesPage.jsx`, `CourseDetailsPage.jsx`, `MyEnrollmentsPage.jsx`, `AdminDashboardPage.jsx`).
+  - Wired `src/main.jsx`, `src/App.jsx` routes, and responsive CSS in `src/index.css`.
+- **Phase 7B — Full Course Catalog, Enrollment Flow & Admin CRUD UI (`frontend/`):**
+  - Implemented `src/api/courseApi.js` (`getAllCourses`, `searchCourses`, `getCourseById`, `createCourse`, `updateCourse`, `deleteCourse`) and `src/api/enrollmentApi.js` (`enrollInCourse`, `getEnrollmentsByStudent`, `checkEnrollment`), plus shared formatters in `src/utils/formatters.js`.
+  - Built `CoursesPage.jsx` with dynamic category dropdown, title search/reset, `location.state.authMessage` banner, responsive course cards, and loading/error/empty states.
+  - Built `CourseDetailsPage.jsx` with `404`/retry handling and role-aware enrollment actions (`Login to Enroll` for guests, `checkEnrollment` + `Enroll Now` / `Already Enrolled` for `STUDENT`, info redirect for `ADMIN`).
+  - Built `MyEnrollmentsPage.jsx` displaying student enrollments, formatted dates/fees, `ENROLLED` badges, and graceful `"Course #<id> (Details currently unavailable)"` fallback when `enrollment.course` is `null`.
+  - Built reusable `CourseForm.jsx` (Add/Edit validation matching backend constraints + `validationErrors` mapping) and `AdminDashboardPage.jsx` (course inventory table, inline delete confirmation, create/edit/delete feedback banners).
+  - Extended `src/index.css` with responsive catalog grid, details layout, enrollment cards, and admin table/form styles.
 
 ## In Progress
-- **Phase 6 Verification:** Running `.\mvnw.cmd test` in `backend/enrollment-service`.
+- **Phase 8 / Live Integration Prep:** Ready to boot MySQL and run live end-to-end checks across `8081`, `8082`, `8083`, and `5173`.
 
 ## Pending
 - Start local MySQL 9.6 and execute `database/init-databases.sql`.
-- **Phase 7–8:** React frontend (`5173`) foundation, routing, auth state, and feature pages.
-- **Phase 9–10:** Integration testing, test result artifacts, and final wrap-up.
+- Verify `.\mvnw.cmd test` across backend services with local toolchain.
+- **Phase 8–10:** Live browser verification, integration test outputs (`docs/test-results/`), screenshots, and final documentation wrap-up.
 
 ## Known Bugs
 - None.
 
 ## Next Task
-- Proceed to **Phase 7** (Frontend Foundation on `5173`) once MySQL initialization and `enrollment-service` tests are verified locally.
+- Start local MySQL 9.6, run `database/init-databases.sql`, boot all 3 Spring Boot services + Vite frontend (`5173`), and run end-to-end verification.

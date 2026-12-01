@@ -134,3 +134,29 @@
 ### 3. IDOR Prevention with `@AuthenticationPrincipal AuthenticatedUser`
 - Role checks alone (`hasRole("STUDENT")`) do not stop Student A from enrolling or querying Student B's ID (**Insecure Direct Object Reference / IDOR**).
 - `JwtAuthenticationFilter` extracts `userId` (`claims.get("userId", Number.class).longValue()`), `sub`, and `role` into `AuthenticatedUser`. `EnrollmentController` derives the acting student from `currentUser.userId()` on `POST /api/enrollments`, rejects mismatched `studentId` spoofing with `AccessDeniedException` (`403`), and restricts `GET` endpoints to the owning student or `ADMIN`.
+
+---
+
+## Phase 7A: React Frontend Foundation, Axios Interceptors & Auth Context
+
+### 1. Multi-Service Axios Factory & Request Interceptor
+- Because SkillConnect splits Auth (`8081`), Course (`8082`), and Enrollment (`8083`) into separate Spring Boot microservices, `httpClients.js` uses a factory (`createApiClient(baseURL)`) to configure consistent `10s` timeouts, JSON headers, and a shared request interceptor that injects `Authorization: Bearer <token>` from `localStorage` (`skillconnect_token`).
+- Centralizing `extractApiError(error)` normalizes Spring Boot's `ErrorResponse` / `ApiErrorResponse` (`message` + `validationErrors` field map) alongside network/timeout errors so every form handles `400`, `401`, `409`, `503`, and offline states uniformly.
+
+### 2. AuthContext Session Hydration & Route Guards
+- `AuthProvider` persists `skillconnect_token` and `skillconnect_user` in `localStorage` and validates any existing token on initial mount via `GET /api/auth/me`. While validation runs, `initializing` prevents premature redirects inside `ProtectedRoute`.
+- `ProtectedRoute` preserves `location.state.from` when redirecting unauthenticated users to `/login`, and redirects wrong-role users to `/courses` with a friendly `authMessage` banner rather than silently failing.
+- Remember that client-side route guards improve UX only; real security is still enforced server-side by Spring Security and JWT validation on ports `8081`–`8083`.
+
+---
+
+## Phase 7B: Feature Pages, Role-Aware Enrollment & Graceful Fallbacks
+
+### 1. Avoiding Empty Query Parameters in Search Requests
+- `courseApi.searchCourses({ title, category })` only appends `title` and `category` to Axios `params` when non-empty after `.trim()`. This aligns cleanly with `CourseController`'s optional query parameters so unfiltered categories or blank search inputs do not send unnecessary empty query strings.
+
+### 2. Graceful Degradation for Cross-Service Reads (`MyEnrollmentsPage`)
+- Because `enrollment-service` treats `course-service` metadata as best-effort enrichment on reads (`CourseSummaryDto` is nullable), `MyEnrollmentsPage` explicitly guards `enrollment.course` and falls back to `"Course #<id> (Details currently unavailable)"` if a course was deleted or `course-service` is temporarily offline.
+
+### 3. Inline Per-Row Confirmation & Reusable Add/Edit Forms
+- `AdminDashboardPage` replaces blocking browser dialogs (`window.confirm`) with stateful per-row inline confirmation (`confirmDeleteId`), while `CourseForm` shares one controlled validation and backend `validationErrors` mapping flow across both Create (`POST`) and Edit (`PUT`) modes.

@@ -1,26 +1,44 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
+import AdminDashboardPage from './pages/AdminDashboardPage';
+import CourseDetailsPage from './pages/CourseDetailsPage';
+import CoursesPage from './pages/CoursesPage';
+import LoginPage from './pages/LoginPage';
+import MyEnrollmentsPage from './pages/MyEnrollmentsPage';
+import RegisterPage from './pages/RegisterPage';
+
 function App() {
   return (
-    <main className="sc-container">
-      <section className="sc-card">
-        <span className="sc-badge">Phase 2B Initialized</span>
-        <h1>SkillConnect</h1>
-        <p className="sc-subtitle">
-          Online Training and Course Enrollment Platform
-        </p>
-        <div className="sc-status-box">
-          <h2>Service Readiness</h2>
-          <ul>
-            <li><strong>Frontend (React + Vite):</strong> Port 5173 — Scaffolded</li>
-            <li><strong>Auth Service:</strong> Port 8081 — Scaffolded</li>
-            <li><strong>Course Service:</strong> Port 8082 — Scaffolded</li>
-            <li><strong>Enrollment Service:</strong> Port 8083 — Scaffolded</li>
-          </ul>
-          <p className="sc-note">
-            Database schemas, authentication, and feature views will be wired in upcoming phases.
-          </p>
-        </div>
-      </section>
-    </main>
+    <div className="sc-app-shell">
+      <Navbar />
+      <main className="sc-main">
+        <Routes>
+          <Route path="/" element={<Navigate to="/courses" replace />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/courses" element={<CoursesPage />} />
+          <Route path="/courses/:id" element={<CourseDetailsPage />} />
+          <Route
+            path="/my-enrollments"
+            element={
+              <ProtectedRoute allowedRoles={['STUDENT']}>
+                <MyEnrollmentsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute allowedRoles={['ADMIN']}>
+                <AdminDashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/courses" replace />} />
+        </Routes>
+      </main>
+    </div>
   );
 }
 
