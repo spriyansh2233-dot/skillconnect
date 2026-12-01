@@ -70,10 +70,6 @@ skillconnect/
 │   ├── ARCHITECTURE.md
 │   ├── API_DOCUMENTATION.md
 │   ├── DATABASE_DESIGN.md
-│   ├── IMPLEMENTATION_PROGRESS.md
-│   ├── INTERVIEW_PREPARATION.md
-│   ├── LEARNING_NOTES.md
-│   ├── PROJECT_ROADMAP.md
 │   ├── postman/
 │   │   └── SkillConnect.postman_collection.json
 │   ├── screenshots/           # UI & verification screenshot archive
@@ -225,11 +221,8 @@ UI and verification screenshots can be archived under [`docs/screenshots/`](docs
 
 ## Documentation Index
 
-- [Project Roadmap](docs/PROJECT_ROADMAP.md)
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Database Design](docs/DATABASE_DESIGN.md)
 - [REST API Documentation](docs/API_DOCUMENTATION.md)
-- [Implementation Progress](docs/IMPLEMENTATION_PROGRESS.md)
+- [Postman Collection](docs/postman/SkillConnect.postman_collection.json)
 - [Test Report](docs/test-results/TEST_REPORT.md)
-- [Learning Notes](docs/LEARNING_NOTES.md)
-- [Interview Preparation Q&A](docs/INTERVIEW_PREPARATION.md)
