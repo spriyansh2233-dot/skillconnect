@@ -41,14 +41,14 @@ SkillConnect uses a **3-microservice backend** paired with a **React single-page
 - **Inter-Service Communication:** Enrollment Service communicates synchronously with Course Service using Spring **`RestClient`** to verify course existence/availability before creating an enrollment. If Course Service is unavailable, Enrollment Service returns `503 Service Unavailable`.
 - **Database-per-Service:** Each microservice owns its dedicated MySQL schema (`skillconnect_auth_db`, `skillconnect_course_db`, `skillconnect_enrollment_db`). Cross-service references use logical IDs (e.g., `student_id`, `course_id`) rather than cross-database foreign keys.
 
-## 4. Official Wipro Requirements vs. Architectural Choices
+## 4. Core Requirements & Architectural Decisions
 
 | Category | Item | Classification | Rationale |
 | :--- | :--- | :--- | :--- |
-| **Core Scope** | 3-Microservice Backend (Auth, Course, Enrollment) | Official Wipro Requirement | Matches required functional separation for user auth, course catalog, and enrollment workflows. |
-| **Core Scope** | React Frontend + MySQL Persistence | Official Wipro Requirement | Standard full-stack delivery target for the training platform. |
-| **Core Scope** | Stateless JWT + BCrypt + Role-Based Access | Official Wipro Requirement | Required for secure authentication and role separation (`STUDENT`, `INSTRUCTOR`/`ADMIN`). |
-| **Architectural Choice** | Direct Service Ports (`8081`, `8082`, `8083`) without API Gateway | Intentional Omission (Architectural Choice) | Keeps local development, debugging, and testing simple within Wipro project scope. |
-| **Architectural Choice** | Static Service URLs without Eureka Service Discovery | Intentional Omission (Architectural Choice) | Avoids unnecessary infrastructure overhead for a fixed 3-service local topology. |
-| **Architectural Choice** | Synchronous `RestClient` without Kafka/Event Broker | Intentional Omission (Architectural Choice) | Enrollment verification needs immediate synchronous feedback (`404`/`503`) rather than eventual consistency. |
-| **Architectural Choice** | Monorepo Layout (`backend/`, `frontend/`, `database/`, `docs/`) | Architectural Choice | Simplifies version control, shared documentation, and single-workspace onboarding. |
+| **Core Scope** | 3-Microservice Backend (Auth, Course, Enrollment) | Core Project Requirement | Provides clean domain separation across authentication, course catalog, and enrollment workflows. |
+| **Core Scope** | React Frontend + MySQL Persistence | Core Project Requirement | Delivers a responsive single-page application backed by persistent relational storage. |
+| **Core Scope** | Stateless JWT + BCrypt + Role-Based Access | Core Project Requirement | Enforces secure authentication and role separation (`STUDENT`, `ADMIN`). |
+| **Architectural Choice** | Direct Service Ports (`8081`, `8082`, `8083`) without API Gateway | Intentional Design Choice | Keeps local development, debugging, and endpoint testing straightforward without gateway proxy overhead. |
+| **Architectural Choice** | Static Service URLs without Eureka Service Discovery | Intentional Design Choice | Avoids unnecessary service-registry infrastructure for a fixed 3-service topology. |
+| **Architectural Choice** | Synchronous `RestClient` without Kafka/Event Broker | Intentional Design Choice | Enrollment creation requires immediate synchronous course verification (`404`/`503`) rather than eventual consistency. |
+| **Architectural Choice** | Monorepo Layout (`backend/`, `frontend/`, `database/`, `docs/`, `scripts/`) | Architectural Choice | Simplifies version control, shared documentation, and single-workspace onboarding. |
