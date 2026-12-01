@@ -44,3 +44,9 @@ application-local.properties
 # Logs
 *.log
 logs/
+
+# Personal study & progress notes (local only)
+docs/INTERVIEW_PREPARATION.md
+docs/LEARNING_NOTES.md
+docs/IMPLEMENTATION_PROGRESS.md
+docs/PROJECT_ROADMAP.md
