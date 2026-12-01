@@ -1,0 +1,46 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# Node.js / Frontend
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDEs & Editors
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.metadata/
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment & Local Secret Overrides
+.env
+.env.local
+.env.*.local
+application-local.yml
+application-local.properties
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
