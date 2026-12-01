@@ -1,6 +1,6 @@
 # SkillConnect – REST API Documentation (Contract)
 
-> **Implementation Status:** Auth Service (`8081`), Course Service (`8082`), and Enrollment Service (`8083`) implemented in Phases 4–6.
+> **Implementation Status:** Implemented & Verified (Phases 4–10 Completed). Auth Service (`8081`), Course Service (`8082`), and Enrollment Service (`8083`) REST contracts are verified via 48 backend tests, [`SkillConnect.postman_collection.json`](postman/SkillConnect.postman_collection.json), [`scripts/verify-apis.ps1`](../scripts/verify-apis.ps1), and [`TEST_REPORT.md`](test-results/TEST_REPORT.md).
 
 ## Standard HTTP Status Codes
 

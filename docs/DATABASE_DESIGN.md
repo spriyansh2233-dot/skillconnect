@@ -1,6 +1,6 @@
 # SkillConnect – Database Design
 
-> **Implementation Status:** Phase 3 SQL initialization script ([database/init-databases.sql](../database/init-databases.sql)) and JPA entities created. Pending execution against local MySQL 9.6 server.
+> **Implementation Status:** Implemented & Verified (Phases 3–10 Completed). Master MySQL initialization script ([database/init-databases.sql](../database/init-databases.sql)) and JPA entities are aligned with `spring.jpa.hibernate.ddl-auto=validate` across all three services.
 
 SkillConnect follows the **Database-per-Service** pattern on a local MySQL instance. Each microservice has exclusive ownership of its own schema, with **no cross-database foreign keys**; relationships across service boundaries are maintained via logical IDs.
 
